@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Uthirapathy.A | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Loader */
+
+.loader{
+position:fixed;
+width:100%;
+height:100%;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+flex-direction:column;
+}
+
+.loader h1{
+font-size:4rem;
+background:linear-gradient(90deg,#00ffff,#ff00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.1);}
+}
+
+.hidden{
+display:none;
+}
+
+/* Background */
+
+.bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top left,#00ffff33,transparent 40%),
+radial-gradient(circle at bottom right,#ff00ff33,transparent 40%),
+#050816;
+z-index:-2;
+}
+
+/* Mouse Glow */
+
+.glow{
+position:fixed;
+width:300px;
+height:300px;
+border-radius:50%;
+background:radial-gradient(circle,#00ffff55,transparent 70%);
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:-1;
+}
+
+/* Navbar */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(20px);
+z-index:100;
+}
+
+.logo{
+font-size:1.5rem;
+font-weight:700;
+background:linear-gradient(90deg,#00ffff,#ff00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:100px 10%;
+gap:60px;
+flex-wrap:wrap;
+}
+
+.hero-text{
+max-width:600px;
+}
+
+.hero h1{
+font-size:4rem;
+line-height:1.1;
+}
+
+.gradient{
+background:linear-gradient(90deg,#00ffff,#ff00ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.typing{
+font-size:1.4rem;
+color:#00ffff;
+margin-top:15px;
+height:40px;
+}
+
+.hero-buttons{
+margin-top:30px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 30px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-weight:600;
+color:white;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+transition:.4s;
+box-shadow:0 0 20px #00ffff44;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 30px #00ffff;
+}
+
+/* Avatar */
+
+.avatar{
+width:320px;
+height:320px;
+border-radius:30px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(30px);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:120px;
+box-shadow:0 0 40px #00ffff44;
+animation:float 4s ease infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-20px);}
+}
+
+/* Sections */
+
+section{
+padding:100px 10%;
+}
+
+.title{
+font-size:2.5rem;
+margin-bottom:50px;
+text-align:center;
+}
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:25px;
+transition:.4s;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px #00ffff55;
+}
+
+/* Timeline */
+
+.timeline{
+border-left:3px solid #00ffff;
+padding-left:30px;
+}
+
+.timeline-item{
+margin-bottom:40px;
+position:relative;
+}
+
+.timeline-item::before{
+content:"";
+width:15px;
+height:15px;
+background:#00ffff;
+border-radius:50%;
+position:absolute;
+left:-39px;
+top:5px;
+}
+
+/* Skills */
+
+.skills{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.skill{
+height:120px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:1.2rem;
+background:rgba(255,255,255,.05);
+border-radius:20px;
+transition:.5s;
+}
+
+.skill:hover{
+transform:rotateY(20deg) scale(1.1);
+box-shadow:0 0 25px cyan;
+}
+
+/* Projects */
+
+.project img{
+width:100%;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+/* Counters */
+
+.counter-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.counter{
+text-align:center;
+padding:40px;
+background:rgba(255,255,255,.05);
+border-radius:20px;
+}
+
+/* Contact */
+
+.contact{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+}
+
+input,textarea{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.08);
+color:white;
+}
+
+footer{
+text-align:center;
+padding:30px;
+opacity:.8;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:2.8rem;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+<h1>U.A</h1>
+<p>Initializing Portfolio...</p>
+</div>
+
+<div class="bg"></div>
+<div class="glow"></div>
+
+<nav>
+<div class="logo">Uthirapathy.A</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+<h1>Hello, I'm <span class="gradient">Uthirapathy.A</span></h1>
+
+<div class="typing"></div>
+
+<p>
+B.Tech Information Technology Student passionate about
+Full Stack Development, Python Development,
+Data Analytics and Cybersecurity.
+</p>
+
+<div class="hero-buttons">
+<button class="btn">View Projects</button>
+<button class="btn">Download Resume</button>
+<button class="btn">Contact Me</button>
+</div>
+
+</div>
+
+<div class="avatar">
+👨‍💻
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title gradient">About Me</h2>
+
+<div class="card">
+<p>
+Passionate Information Technology student pursuing B.Tech at
+Hindusthan College of Engineering and Technology.
+Interested in software development, artificial intelligence,
+data analytics, cybersecurity, and innovative technology
+solutions. I enjoy building practical applications that solve
+real-world problems.
+</p>
+</div>
+
+</section>
+
+<section id="education">
+
+<h2 class="title gradient">Education</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>SSLC</h3>
+<p>Rajiv Gandhi National Mat Hr Sec School</p>
+<p>84.2%</p>
+</div>
+
+<div class="timeline-item">
+<h3>HSC</h3>
+<p>Metro Matriculation Higher Secondary School</p>
+<p>84.1%</p>
+</div>
+
+<div class="timeline-item">
+<h3>B.Tech Information Technology</h3>
+<p>Hindusthan College of Engineering and Technology</p>
+<p>Pursuing</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="title gradient">Skills</h2>
+
+<div class="skills">
+
+<div class="skill">Python</div>
+<div class="skill">Java</div>
+<div class="skill">JavaScript</div>
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">Git</div>
+<div class="skill">GitHub</div>
+<div class="skill">VS Code</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title gradient">Internships</h2>
+
+<div class="card-grid">
+
+<div class="card">Deloitte Forage – Cybersecurity</div>
+<div class="card">Deloitte Forage – Data Analytics</div>
+<div class="card">Deloitte Forage – Technology</div>
+<div class="card">Tata Forage – Data Visualization</div>
+<div class="card">Navodita Infotech – Python Internship</div>
+<div class="card">Infospark Technologies – Full Stack Development</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title gradient">Projects</h2>
+
+<div class="card-grid">
+
+<div class="card project">
+<h3>Billing Application</h3>
+<p>Smart billing and invoice generation system</p>
+</div>
+
+<div class="card project">
+<h3>Queueless Token Management System</h3>
+<p>Digital queue management platform</p>
+</div>
+
+<div class="card project">
+<h3>Personal Learning Chatbot</h3>
+<p>AI-powered educational assistant</p>
+</div>
+
+<div class="card project">
+<h3>Face Recognition Attendance System</h3>
+<p>Automated attendance tracking using facial recognition</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title gradient">Achievements</h2>
+
+<div class="counter-grid">
+
+<div class="counter">
+<h1>6+</h1>
+<p>Internships</p>
+</div>
+
+<div class="counter">
+<h1>4+</h1>
+<p>Projects</p>
+</div>
+
+<div class="counter">
+<h1>5+</h1>
+<p>Technologies</p>
+</div>
+
+<div class="counter">
+<h1>3+</h1>
+<p>Domains Explored</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="title gradient">Contact Me</h2>
+
+<div class="contact">
+
+<div class="card">
+
+<h3>Get In Touch</h3>
+
+<p>📞 9025229217</p>
+<p>📧 pranavjovan443@gmail.com</p>
+<p>🔗 linkedin.com/in/pranav-jovan-bb1a2a314</p>
+<p>💻 github.com/pranavjovan443-cell</p>
+
+</div>
+
+<div class="card">
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea rows="5" placeholder="Message"></textarea>
+
+<button class="btn" type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Uthirapathy.A | Full Stack Developer
+</footer>
+
+<script>
+
+// Loader
+
+window.addEventListener("load",()=>{
+setTimeout(()=>{
+document.querySelector(".loader").classList.add("hidden");
+},2500);
+});
+
+// Typing Animation
+
+const roles=[
+"Full Stack Developer",
+"Python Developer",
+"Data Analyst",
+"Cybersecurity Enthusiast"
+];
+
+let role=0;
+let char=0;
+
+const typing=document.querySelector(".typing");
+
+function type(){
+
+if(char<roles[role].length){
+typing.textContent+=roles[role].charAt(char);
+char++;
+setTimeout(type,100);
+}
+else{
+setTimeout(erase,1500);
+}
+}
+
+function erase(){
+
+if(char>0){
+typing.textContent=
+roles[role].substring(0,char-1);
+
+char--;
+setTimeout(erase,50);
+}
+else{
+role=(role+1)%roles.length;
+setTimeout(type,500);
+}
+}
+
+type();
+
+// Mouse Glow
+
+const glow=document.querySelector('.glow');
+
+document.addEventListener('mousemove',(e)=>{
+
+glow.style.left=e.clientX+'px';
+glow.style.top=e.clientY+'px';
+
+});
+
+</script>
+
+</body>
+</html>
